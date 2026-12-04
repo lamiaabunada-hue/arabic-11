@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الدكتورة لمياء أبو ندى</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE formal and warm: a teacher's own site for her students and their parents
+   IDEA the classroom blackboard, written in Ruqaa script the way Arabic teachers write in chalk
+   PICTURE a framed green board with her name in chalk, a prosody scansion line, and a real lesson photo pinned by a magnet
+   COLOUR blackboard green, chalk white, yellow chalk accent, wood for the frame; white paper ground
+   TYPE Aref Ruqaa for titles, IBM Plex Sans Arabic for text
+   LAYOUT board as a full-width band under the nav; on phones the photo drops under the name */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1714);--ink:light-dark(#15221d,#e7eee9);--mute:light-dark(#4c5c55,#a9b8b0);--line:light-dark(#dfe5e1,#26352f);--card:light-dark(#f4f7f5,#15211c);--board:#1f3d33;--board2:#173129;--chalk:#f3f1e9;--yel:#f4c443;--wood:#8b5e3c;--acc:light-dark(#1f6b52,#7fd1ae)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--acc)}
+h1,h2,h3{font-family:"Aref Ruqaa","IBM Plex Sans Arabic",serif;font-weight:700;line-height:1.25;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,46px)}
+h3{font-size:24px}
+.wrap{max-width:1180px;margin-inline:auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.lead{color:var(--mute);max-width:62ch;margin:10px 0 0}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+.brand{font-family:"Aref Ruqaa",serif;font-weight:700;font-size:24px;color:var(--ink);text-decoration:none;margin-inline-end:auto}
+.nav nav{display:flex;flex-wrap:wrap;gap:2px}
+.nav nav a{color:var(--ink);text-decoration:none;padding:9px 12px;border-radius:8px;font-weight:500;font-size:15.5px}
+.nav nav a:hover,.nav nav a:focus-visible{background:var(--card)}
+
+/* blackboard */
+.hero{padding:clamp(18px,3vw,40px) max(5vw,16px) 0}
+.frame{max-width:1180px;margin-inline:auto;background:linear-gradient(180deg,#9a6a45,#7a5032);padding:14px;border-radius:14px;box-shadow:0 2px 0 #5d3b23 inset,0 18px 30px -18px rgba(0,0,0,.5)}
+.board{position:relative;border-radius:6px;color:var(--chalk);background:radial-gradient(ellipse at 25% 30%,rgba(255,255,255,.07),transparent 55%),radial-gradient(ellipse at 80% 75%,rgba(255,255,255,.05),transparent 50%),linear-gradient(160deg,var(--board),var(--board2));display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:center;padding:clamp(24px,4vw,54px);overflow:hidden}
+.board::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(100deg,rgba(255,255,255,.018) 0 2px,transparent 2px 9px)}
+.board h1{font-size:clamp(40px,6.2vw,74px);line-height:1.15;color:var(--chalk);text-shadow:0 0 1px rgba(255,255,255,.5)}
+.board .sub{font-size:clamp(17px,1.9vw,21px);margin:14px 0 0;color:#e4e9e3}
+.board .sub b{color:var(--yel);font-weight:700}
+.scan{margin:26px 0 0;display:flex;flex-wrap:wrap;gap:6px 22px;font-family:"Aref Ruqaa",serif;font-size:22px;color:#dfe6df}
+.scan span{display:grid;justify-items:center;line-height:1.3}
+.scan small{font-family:"IBM Plex Sans Arabic",sans-serif;font-size:15px;color:var(--yel);letter-spacing:.12em;direction:ltr;unicode-bidi:isolate}
+.scan-l{font-size:14px;color:#b9c7bf;margin-top:6px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:10px 20px;border-radius:10px;font-weight:700;text-decoration:none;border:2px solid var(--chalk);color:var(--chalk);font-size:16px}
+.btn.y{background:var(--yel);border-color:var(--yel);color:#1b2a23}
+.btn:hover{transform:translateY(-1px)}
+.pin{position:relative;margin:0;justify-self:center;width:min(100%,460px);background:#fff;padding:10px 10px 12px;border-radius:4px;transform:rotate(-2.2deg);box-shadow:0 14px 24px -10px rgba(0,0,0,.6)}
+.pin::before{content:"";position:absolute;top:-12px;left:50%;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8a7a,#c0392b 60%,#7d2016);box-shadow:0 3px 4px rgba(0,0,0,.4)}
+.pin figcaption{color:#2a332f;font-size:14px;text-align:center;margin-top:8px}
+.tray{max-width:1150px;margin:0 auto;height:14px;background:linear-gradient(#7a5032,#5d3b23);border-radius:0 0 10px 10px;position:relative}
+.tray::before{content:"";position:absolute;top:2px;right:18%;width:46px;height:9px;border-radius:5px;background:#f6f3ea}
+.tray::after{content:"";position:absolute;top:2px;right:calc(18% + 58px);width:30px;height:9px;border-radius:5px;background:var(--yel)}
+@media(max-width:760px){.board{grid-template-columns:minmax(0,1fr)}.pin{width:min(100%,380px)}}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:12px;margin-top:clamp(22px,3vw,34px)}
+.stat{border-top:3px solid var(--acc);padding-top:8px}
+.stat b{display:block;font-size:clamp(28px,3.4vw,38px);line-height:1.15;font-weight:700}
+.stat span{color:var(--mute);font-size:15px}
+
+/* about */
+.two{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.facts{margin:0;background:var(--card);border-radius:14px;padding:6px 20px;border:1px solid var(--line)}
+.facts div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.facts div:last-child{border:0}
+.facts dt{color:var(--mute)}
+.facts dd{margin:0;font-weight:500}
+
+/* lessons */
+.alt{background:var(--card)}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 26px}
+.chip{font:inherit;font-size:15.5px;font-weight:500;min-height:44px;padding:8px 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--board);border-color:var(--board);color:var(--chalk)}
+.chip:focus-visible,.card button:focus-visible,.btn:focus-visible,.cert:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.card button.cov{all:unset;cursor:pointer;display:block;position:relative;aspect-ratio:4/3;background:var(--board)}
+.card .cov img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.card .cov:hover img{transform:scale(1.04)}
+.card .cnt{position:absolute;bottom:10px;left:10px;background:rgba(15,25,21,.85);color:#fff;font-size:14px;padding:3px 10px;border-radius:999px}
+.card .bd{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.tag{align-self:flex-start;font-size:13.5px;font-weight:700;color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent);padding:2px 10px;border-radius:999px}
+.card h3{font-size:25px}
+.card p{margin:0;color:var(--mute);font-size:15.5px}
+.card .act{margin-top:auto;padding-top:8px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.card .open{font:inherit;font-weight:700;font-size:15.5px;min-height:44px;padding:8px 16px;border-radius:10px;border:0;background:var(--board);color:var(--chalk);cursor:pointer}
+.card .act a{font-size:15px}
+.note{margin-top:22px;padding:14px 18px;border-inline-start:4px solid var(--yel);background:var(--bg);border-radius:8px;color:var(--mute)}
+
+/* files */
+.files{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px}
+.files a{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);min-height:64px}
+.files a:hover{border-color:var(--acc)}
+.ext{flex:none;width:46px;height:46px;border-radius:9px;display:grid;place-items:center;font-size:13px;font-weight:700;color:#fff;direction:ltr}
+.ext.pdf{background:#b3382c}
+.files small{display:block;color:var(--mute);font-size:14px}
+/* achievements */
+.tl{list-style:none;margin:22px 0 0;padding:0;border-inline-start:3px solid var(--line)}
+.tl li{position:relative;padding:0 22px 22px}
+.tl li::before{content:"";position:absolute;inset-inline-start:-9px;top:8px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--acc)}
+.tl .yr{font-weight:700;color:var(--acc);font-size:15px}
+.tl h3{font-family:"IBM Plex Sans Arabic",sans-serif;font-size:19px;line-height:1.5}
+.tl p{margin:4px 0 0;color:var(--mute);font-size:15.5px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(20px,3vw,40px);margin-top:clamp(30px,4vw,48px)}
+.list{list-style:none;margin:14px 0 0;padding:0}
+.list li{padding:12px 0;border-bottom:1px solid var(--line)}
+.list li b{display:block;font-weight:700}
+.list li span{color:var(--mute);font-size:15px}
+.certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,170px),1fr));gap:14px;margin-top:18px}
+.cert{all:unset;cursor:pointer;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--bg)}
+.cert img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top}
+.cert span{display:block;padding:8px 10px;font-size:14px;line-height:1.45}
+
+/* contact + footer */
+.contact{background:var(--board);color:var(--chalk)}
+.contact h2{color:var(--chalk)}
+.contact .lead{color:#c9d5ce}
+.contact .facts{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.15)}
+.contact .facts div{border-color:rgba(255,255,255,.15)}
+.contact .facts dt{color:#b9c7bf}
+footer{background:var(--board2);color:#b9c7bf;font-size:14.5px;padding:18px max(5vw,16px);text-align:center}
+
+/* viewer */
+.vw{position:fixed;inset:0;z-index:50;background:rgba(8,14,12,.96);color:#eef2ef;display:none;grid-template-rows:auto minmax(0,1fr) auto}
+.vw.on{display:grid}
+.vw header{display:flex;align-items:center;gap:12px;padding:10px max(3vw,12px)}
+.vw header h3{font-size:22px;margin-inline-end:auto}
+.vw .n{font-size:15px;color:#b9c7bf;white-space:nowrap}
+.ib{font:inherit;font-size:22px;width:46px;height:46px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;flex:none}
+.ib:focus-visible{outline:3px solid var(--yel)}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;display:grid;grid-template-rows:minmax(0,1fr) auto;padding:0 max(3vw,10px)}
+.slide img{width:100%;height:100%;object-fit:contain}
+.slide p{margin:8px 0 0;text-align:center;font-size:15.5px;color:#d5ded9}
+.vw footer{background:none;display:flex;justify-content:center;gap:14px;padding:10px}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">د. لمياء أبو ندى</a>
+    <nav aria-label="أقسام الموقع">
+      <a href="#about">نبذة</a>
+      <a href="#lessons">الشروحات</a>
+      <a href="#files">ملفات للتحميل</a>
+      <a href="#achievements">الإنجازات</a>
+      <a href="#contact">التواصل</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="frame">
+    <div class="board">
+      <div>
+        <h1>الدكتورة لمياء رمضان أبو ندى</h1>
+        <p class="sub">معلمة <b>اللغة العربية</b> للصف الحادي عشر – الفرع الأدبي<br>مدرسة لولوة عبدالوهاب القطامي – مدينة غزة</p>
+        <div class="scan" aria-label="تقطيع البحر المتقارب: فعولن أربع مرات">
+          <span>فَعُولُنْ<small>٥/٥//</small></span><span>فَعُولُنْ<small>٥/٥//</small></span><span>فَعُولُنْ<small>٥/٥//</small></span><span>فَعُولُنْ<small>٥/٥//</small></span>
+        </div>
+        <div class="scan-l">عن المتقاربِ قال الخليلُ: فعولن فعولن فعولن فَعُو</div>
+        <div class="btns">
+          <a class="btn y" href="#lessons">تصفّح الشروحات</a>
+          <a class="btn" href="#achievements">الإنجازات</a>
+        </div>
+      </div>
+      <figure class="pin">
+        <img src="img/mutaqarib/01.jpg" alt="صورة سبورة من درس البحر المتقارب" width="1500" height="829">
+        <figcaption>من سبورة الحصة: البحر المتقارب</figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="tray" aria-hidden="true"></div>
+  <div class="wrap"><div class="stats" id="stats"></div></div>
+</section>
+
+<section class="band" id="about">
+  <div class="wrap two">
+    <div>
+      <h2>أهلاً وسهلاً</h2>
+      <p>أهلاً وسهلاً بطالباتي العزيزات وأولياء الأمور الكرام. هذا الموقع مخصّص لشروحات دروس اللغة العربية للصف الحادي عشر (الفرع الأدبي)، مصوّرةً كما كُتبت على السبورة في أثناء الحصة، لتكون مرجعاً للمراجعة والمذاكرة في أي وقت.</p>
+      <p>الدكتورة لمياء رمضان أبو ندى معلمة اللغة العربية في مدرسة لولوة عبدالوهاب القطامي بمدينة غزة. تحمل درجة الدكتوراه في الإدارة التربوية، والماجستير في أصول التربية، والبكالوريوس في التربية تخصص اللغة العربية وأساليب تدريسها، وتعمل في التعليم منذ عام 2014.</p>
+      <p>يُستحسن مراجعة كل شرح مع الكتاب المدرسي، وحلّ التدريبات قبل النظر في الإجابات.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>المادة</dt><dd>اللغة العربية</dd></div>
+      <div><dt>الصف</dt><dd>الحادي عشر – الفرع الأدبي</dd></div>
+      <div><dt>المدرسة</dt><dd>مدرسة لولوة عبدالوهاب القطامي</dd></div>
+      <div><dt>المدينة</dt><dd>غزة – فلسطين</dd></div>
+      <div><dt>فروع المادة</dt><dd>النحو، المطالعة، الأدب والنصوص، البلاغة، العروض</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="band alt" id="lessons">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2>شروحات الدروس</h2>
+        <p class="lead">صور السبورة كما كُتبت في الحصة، مرتّبة حسب فروع المادة. اضغطي على أي درس لتصفّح صوره كاملة، واسم الدرس مكتوب أسفل كل صورة.</p>
+      </div>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="تصفية حسب الفرع"></div>
+    <div class="grid" id="grid"></div>
+    <p class="note">البلاغة: الصور البيانية والأساليب مشروحة داخل درس «رسالة أسير»، والطباق داخل درس «مظاهر عظمة الخالق».</p>
+  </div>
+</section>
+
+<section class="band" id="files">
+  <div class="wrap">
+    <h2>ملفات للتحميل</h2>
+    <p class="lead">شروحات مكتوبة وأوراق عمل ونماذج اختبارات.</p>
+    <ul class="files" id="filelist"></ul>
+  </div>
+</section>
+
+<section class="band alt" id="achievements">
+  <div class="wrap">
+    <h2>الإنجازات والمؤهلات</h2>
+    <div class="two" style="margin-top:8px">
+      <div>
+        <h3 style="margin-top:18px">المؤهلات العلمية</h3>
+        <ol class="tl">
+          <li><span class="yr">دكتوراه</span><h3>الدكتوراه في الإدارة التربوية</h3><p>جامعة القرآن الكريم والعلوم الإسلامية – كلية الدراسات العليا.<br>عنوان الأطروحة: «دور الإدارة المدرسية في تعزيز الانتماء الوطني لدى طلاب المرحلة الثانوية في محافظات غزة وأثرها في العولمة الثقافية».</p></li>
+          <li><span class="yr">2018</span><h3>الماجستير في أصول التربية</h3><p>كلية التربية – الجامعة الإسلامية بغزة.<br>عنوان الرسالة: «مهارات التواصل لدى مديري مدارس الثانوية بمحافظات غزة وعلاقتها بتفعيل المشاركة المجتمعية».</p></li>
+          <li><span class="yr">2014</span><h3>بكالوريوس التربية – اللغة العربية وأساليب تدريسها</h3><p>جامعة القدس المفتوحة، بتقدير ممتاز.</p></li>
+        </ol>
+      </div>
+      <div>
+        <h3 style="margin-top:18px">الخبرة العملية</h3>
+        <ol class="tl">
+          <li><span class="yr">حالياً</span><h3>معلمة اللغة العربية</h3><p>مدرسة لولوة عبدالوهاب القطامي – وزارة التربية والتعليم، غزة. الصف الحادي عشر (الفرع الأدبي).</p></li>
+          <li><span class="yr">2015</span><h3>معلمة في برنامج التعليم</h3><p>وكالة الغوث (الأونروا) – غزة، على فترات خلال العام.</p></li>
+          <li><span class="yr">2014 – 2015</span><h3>معلمة لغة عربية</h3><p>برنامج خلق فرص العمل – وكالة الغوث (الأونروا)، من نوفمبر 2014 حتى فبراير 2015.</p></li>
+        </ol>
+      </div>
+    </div>
+    <div class="cols">
+      <div>
+        <h3>الدورات التدريبية</h3>
+        <ul class="list">
+          <li><b>التدقيق اللغوي (30 ساعة)</b><span>وزارة الثقافة ومركز أكاديمية جود للتدريب والتنمية الثقافية – سبتمبر إلى نوفمبر 2018</span></li>
+          <li><b>مهارات مزاولة مهنة التعليم</b><span>شركة شروق فلسطين للتدريب والإعلام – 2014</span></li>
+          <li><b>الخط العربي (30 ساعة)</b><span>أسرة مسجد صلاح الدين – 2011، بتقدير ممتاز مع الشرف</span></li>
+          <li><b>دورة تجويد عليا برواية حفص عن عاصم</b><span>دار القرآن الكريم والسنة</span></li>
+          <li><b>دورة تجويد تأهيلية</b><span>دار الفرقان</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>الشكر والتقدير</h3>
+        <ul class="list">
+          <li><b>مدرسة هاشم الأساسية (ب) المشتركة</b><span>شكر على جهودها في حصول المدرسة على المرتبة الثالثة على مستوى مديرية شرق غزة في مسابقة «تاج المعرفة»</span></li>
+          <li><b>مدرسة ذكور الشجاعية الابتدائية (أ) – الأونروا</b><span>شكر على جهودها في خدمة الطلبة، الفصل الأول 2020–2021</span></li>
+          <li><b>مدرسة اللد الأساسية (ب) للبنات</b><span>شكر بمناسبة يوم المعلم 2021 لجهودها في إنجاح العملية التعليمية</span></li>
+          <li><b>وزارة التربية والتعليم</b><span>تهنئة بمناسبة التثبيت معلمةً في الوزارة</span></li>
+        </ul>
+      </div>
+    </div>
+    <h3 style="margin-top:clamp(30px,4vw,48px)">صور الشهادات</h3>
+    <div class="certs" id="certs"></div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap two">
+    <div>
+      <h2>التواصل</h2>
+      <p class="lead">يسعدني تواصلكم في كل ما يخصّ مادة اللغة العربية ومتابعة الطالبات. يُرجى ذكر اسم الطالبة وشعبتها عند المراسلة.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>المعلمة</dt><dd>الدكتورة لمياء رمضان أبو ندى</dd></div>
+      <div><dt>المدرسة</dt><dd>مدرسة لولوة عبدالوهاب القطامي</dd></div>
+      <div><dt>المدينة</dt><dd>غزة – فلسطين</dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+<footer>© <span id="yr">2026</span> الدكتورة لمياء رمضان أبو ندى · مدرسة لولوة عبدالوهاب القطامي – غزة</footer>
+
+<div class="vw" id="vw" role="dialog" aria-modal="true" aria-labelledby="vwt">
+  <header><h3 id="vwt"></h3><span class="n" id="vwn"></span><button class="ib" id="vwx" aria-label="إغلاق">✕</button></header>
+  <div class="track" id="trk"></div>
+  <footer><button class="ib" id="vwp" aria-label="السابقة">→</button><button class="ib" id="vwf" aria-label="التالية">←</button></footer>
+</div>
+
+<script>
+{
+const rep=(s,n)=>Array(n).fill(s);
+const B={nahw:'النحو',mut:'المطالعة',adab:'الأدب والنصوص',arud:'العروض'};
+const L=[
+ {id:'naat',b:'nahw',t:'النعت',n:'أنواع النعت (مفرد، جملة اسمية، جملة فعلية، شبه جملة) وإعرابه، والنعت السببي، مع تدريبات.',c:['تدريبات على النعت','أنواعه وإعرابه','تدريبات','النعت السببي – تدريبات','النعت السببي – تدريبات','النعت السببي – تدريبات']},
+ {id:'naat-rev',b:'nahw',t:'النعت: مراجعة وحل الاختبار',n:'مراجعة قبل الاختبار، ثم حلّ أسئلة الاختبار على السبورة.',c:['مراجعة الاختبار','مراجعة','حل أسئلة الاختبار']},
+ {id:'faail',b:'nahw',t:'اسم الفاعل',n:'صياغة اسم الفاعل من الفعل الثلاثي وغير الثلاثي.',c:['الشرح على السبورة','ملخص مكتوب'],f:['jumla']},
+ {id:'raad',b:'mut',t:'مظاهر عظمة الخالق',n:'آيات من سورة الرعد: المفردات، ومظاهر عظمة الخالق، والأساليب، والطباق، والإعراب.',c:[...rep('آيات من سورة الرعد',3),...rep('ملخص مكتوب',3)]},
+ {id:'aseer',b:'adab',t:'رسالة أسير (لا تقلْ لأمّي)',n:'أدب السجون والتعريف بالكاتب، والمفردات، والصور البيانية، والأساليب، والإعراب، والمحسّنات البديعية.',c:[...rep('الشرح',4),...rep('الأساليب والصور البيانية',6),...rep('أسئلة وإجابات',4)],f:['aseer']},
+
+ {id:'usoor',b:'adab',t:'عصور الأدب العربي القديم',n:'جدول بعصور الأدب العربي وفتراتها الزمنية وأهم شعرائها.',c:rep('',2)},
+ {id:'kitaba',b:'arud',t:'الكتابة العروضية',n:'ما يُزاد في الكتابة العروضية وما يُحذف منها.',c:[...rep('ما يُزاد وما يُحذف',2),...rep('ما يُحذف من الكتابة',3),...rep('لوحات السبورة',3)]},
+ {id:'mutaqarib',b:'arud',t:'البحر المتقارب',n:'مفتاح البحر المتقارب وتفعيلته (فعولن)، وصوره، مع تقطيع أبيات.',c:['','','','لوحات السبورة','','','','','تقطيع أبيات','تقطيع أبيات','مفتاح البحر','مفتاح البحر','']}
+];
+const F={
+ aseer:{h:'files/aseer-tahleel.pdf',t:'تحليل درس «لا تقل لأمي»',d:'الأدب والنصوص',e:'pdf'},
+ wahar:{h:'files/wahar-qalbah.pdf',t:'شرح وتحليل قصيدة «واحرّ قلباه» للمتنبي',d:'الأدب والنصوص',e:'pdf'},
+ jumla:{h:'files/jumla-ismiya.pdf',t:'ورقة عمل: الجملة الاسمية',d:'النحو – من غير إجابات',e:'pdf'},
+ test:{h:'files/ikhtibar-b.pdf',t:'اختبار نصف الفصل – نموذج ب',d:'الحادي عشر',e:'pdf'}
+};
+const C=[
+ ['ma','ماجستير أصول التربية – الجامعة الإسلامية 2018'],['ba','بكالوريوس التربية – جامعة القدس المفتوحة 2014'],
+ ['c-tadqeeq','دورة التدقيق اللغوي 2018'],['c-mihna','دورة مهارات مزاولة مهنة التعليم 2014'],['c-khat','دورة الخط العربي 2011'],
+ ['c-tajweed','دورة تجويد عليا – دار القرآن الكريم والسنة'],['c-furqan','دورة تجويد تأهيلية – دار الفرقان'],
+ ['t-hashem','شكر – مدرسة هاشم الأساسية (ب)'],['t-shujaia','شكر – مدرسة ذكور الشجاعية (أ)'],['t-lid','شكر – مدرسة اللد الأساسية (ب) 2021'],['t-tathbeet','تهنئة بالتثبيت – وزارة التربية والتعليم']
+];
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const pad=i=>String(i).padStart(2,'0');
+const $=id=>document.getElementById(id);
+const total=L.reduce((a,l)=>a+l.c.length,0);
+
+$('stats').innerHTML=[[L.length,'دروس مشروحة'],[total,'صورة سبورة'],[Object.keys(F).length,'ملفات للتحميل'],[5,'دورات تدريبية'],[4,'شهادات شكر وتقدير']].map(([n,t])=>`<div class="stat"><b>${n}</b><span>${t}</span></div>`).join('');
+$('yr').textContent=new Date().getFullYear();
+
+let cur='all';
+const chips=()=>{$('chips').innerHTML=[['all','كل الدروس'],...Object.entries(B)].map(([k,t])=>`<button class="chip" data-k="${k}" aria-pressed="${k===cur}">${t}</button>`).join('')};
+const cards=()=>{$('grid').innerHTML=L.filter(l=>cur==='all'||l.b===cur).map(l=>`<article class="card">
+ <button class="cov" data-id="${l.id}" aria-label="عرض صور درس ${esc(l.t)}"><img src="img/${l.id}/cover.jpg" alt="" loading="lazy"><span class="cnt">${l.c.length} صور</span></button>
+ <div class="bd"><span class="tag">${B[l.b]}</span><h3>${esc(l.t)}</h3><p>${esc(l.n)}</p>
+ <div class="act"><button class="open" data-id="${l.id}">تصفّح الشرح</button>${(l.f||[]).map(k=>`<a href="${F[k].h}" target="_blank" rel="noopener">${F[k].e==='pdf'?'ملف PDF':'ملف Word'}</a>`).join('')}</div></div></article>`).join('')};
+chips();cards();
+$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cur=b.dataset.k;chips();cards()});
+$('grid').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!b)return;const l=L.find(x=>x.id===b.dataset.id);openV(l.t,l.c.map((c,i)=>({s:`img/${l.id}/${pad(i+1)}.jpg`,c:c?`${l.t} – ${c}`:l.t})),0)});
+
+$('filelist').innerHTML=Object.values(F).map(f=>`<li><a href="${f.h}" target="_blank" rel="noopener"><span class="ext ${f.e}">${f.e.toUpperCase()}</span><span>${esc(f.t)}<small>${esc(f.d)}</small></span></a></li>`).join('');
+
+$('certs').innerHTML=C.map(([k,t],i)=>`<button class="cert" data-i="${i}"><img src="img/certs/${k}-t.jpg" alt="" loading="lazy"><span>${esc(t)}</span></button>`).join('');
+$('certs').addEventListener('click',e=>{const b=e.target.closest('.cert');if(!b)return;openV('صور الشهادات',C.map(([k,t])=>({s:`img/certs/${k}.jpg`,c:t})),+b.dataset.i)});
+
+const vw=$('vw'),trk=$('trk');let list=[],idx=0,last=null;
+function openV(title,items,start){
+ list=items;last=document.activeElement;$('vwt').textContent=title;
+ trk.innerHTML=items.map((it,i)=>`<div class="slide"><img src="${it.s}" alt="${esc(it.c)}" ${Math.abs(i-start)>1?'loading="lazy"':''}><p>${esc(it.c)}</p></div>`).join('');
+ vw.classList.add('on');document.body.style.overflow='hidden';
+ requestAnimationFrame(()=>go(start,'auto'));$('vwx').focus();
+}
+function go(i,beh){idx=Math.max(0,Math.min(list.length-1,i));trk.children[idx]?.scrollIntoView({behavior:beh||'smooth',block:'nearest',inline:'center'});$('vwn').textContent=`${idx+1} من ${list.length}`}
+function closeV(){vw.classList.remove('on');document.body.style.overflow='';trk.innerHTML='';last?.focus()}
+const watch=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting&&e.intersectionRatio>.6){idx=[...trk.children].indexOf(e.target);$('vwn').textContent=`${idx+1} من ${list.length}`}},{root:trk,threshold:[.6]});
+new MutationObserver(()=>{for(const s of trk.children)watch.observe(s)}).observe(trk,{childList:true});
+$('vwx').onclick=closeV;$('vwp').onclick=()=>go(idx-1);$('vwf').onclick=()=>go(idx+1);
+document.addEventListener('keydown',e=>{if(!vw.classList.contains('on'))return;if(e.key==='Escape')closeV();else if(e.key==='ArrowLeft'){e.preventDefault();go(idx+1)}else if(e.key==='ArrowRight'){e.preventDefault();go(idx-1)}});
+}
+</script>
+</body>
+</html>
