@@ -315,7 +315,7 @@ const L=[
  {id:'naat-rev',b:'nahw',t:'النعت: مراجعة وحل الاختبار',n:'مراجعة قبل الاختبار، ثم حلّ أسئلة الاختبار على السبورة.',c:['مراجعة الاختبار','مراجعة','حل أسئلة الاختبار']},
  {id:'faail',b:'nahw',t:'اسم الفاعل',n:'صياغة اسم الفاعل من الفعل الثلاثي وغير الثلاثي.',c:['الشرح على السبورة','ملخص مكتوب'],f:['jumla']},
  {id:'raad',b:'mut',t:'مظاهر عظمة الخالق',n:'آيات من سورة الرعد: المفردات، ومظاهر عظمة الخالق، والأساليب، والطباق، والإعراب.',c:[...rep('آيات من سورة الرعد',3),...rep('ملخص مكتوب',3)]},
- {id:'jabra',b:'mut',t:'من سيرة جبرا (البئر الأولى)',n:'ملخص الدرس والتعريف بالكاتب، والمفردات، والأساليب، والصور البيانية، والإعراب، وحل أسئلة الدرس.',c:['ملخص الدرس','شرح الصفحتين 33–34','شرح الصفحتين 35–36','حل أسئلة الدرس'],f:['jabra']},
+ {id:'jabra',b:'mut',t:'من سيرة جبرا (البئر الأولى)',n:'تلخيص الدرس والتعريف بالكاتب، والمفردات، والأساليب، والصور البيانية، والإعراب، وحل أسئلة الدرس.',c:['تلخيص الدرس','شرح الصفحتين 33–34','شرح الصفحتين 35–36','حل أسئلة الدرس'],f:['jabraT','jabra']},
  {id:'aseer',b:'adab',t:'رسالة أسير (لا تقلْ لأمّي)',n:'أدب السجون والتعريف بالكاتب، والمفردات، والصور البيانية، والأساليب، والإعراب، والمحسّنات البديعية.',c:[...rep('الشرح',4),...rep('الأساليب والصور البيانية',6),...rep('أسئلة وإجابات',4)],f:['aseer']},
 
  {id:'usoor',b:'adab',t:'عصور الأدب العربي القديم',n:'جدول بعصور الأدب العربي وفتراتها الزمنية وأهم شعرائها.',c:rep('',2)},
@@ -328,7 +328,8 @@ const F={
  jumla:{h:'files/jumla-ismiya.pdf',t:'ورقة عمل: الجملة الاسمية',d:'النحو – من غير إجابات',e:'pdf'},
  test:{h:'files/ikhtibar-b.pdf',t:'اختبار نصف الفصل – نموذج ب',d:'الحادي عشر',e:'pdf'},
  sulook:{h:'files/sulook-guide.docx',t:'دليل التعامل مع المشكلات السلوكية للطلاب',d:'62 مشكلة سلوكية وطرق مواجهتها – ملف Word',e:'docx'},
- jabra:{h:'files/jabra-sharh.docx',t:'شرح وتحليل درس: من سيرة جبرا (البئر الأولى)',d:'مطالعة – الحادي عشر – ملخص وشرح وحل الأسئلة – ملف Word',e:'docx'}
+ jabraT:{l:'التلخيص (Word)',h:'files/jabra-talkhees.docx',t:'تلخيص درس: من سيرة جبرا (البئر الأولى)',d:'مطالعة – الحادي عشر – صفحة واحدة للطباعة – ملف Word',e:'docx'},
+ jabra:{l:'الشرح كاملًا (Word)',h:'files/jabra-sharh.docx',t:'شرح وتحليل درس: من سيرة جبرا (البئر الأولى)',d:'مطالعة – الحادي عشر – ملخص وشرح وحل الأسئلة – ملف Word',e:'docx'}
 };
 const C=[
  ['ma','ماجستير أصول التربية – الجامعة الإسلامية 2018'],['ba','بكالوريوس التربية – جامعة القدس المفتوحة 2014'],
@@ -349,7 +350,7 @@ const chips=()=>{$('chips').innerHTML=[['all','كل الدروس'],...Object.ent
 const cards=()=>{$('grid').innerHTML=L.filter(l=>cur==='all'||l.b===cur).map(l=>`<article class="card">
  <button class="cov" data-id="${l.id}" aria-label="عرض صور درس ${esc(l.t)}"><img src="img/${l.id}/cover.jpg" alt="" loading="lazy"><span class="cnt">${l.c.length} صور</span></button>
  <div class="bd"><span class="tag">${B[l.b]}</span><h3>${esc(l.t)}</h3><p>${esc(l.n)}</p>
- <div class="act"><button class="open" data-id="${l.id}">تصفّح الشرح</button>${(l.f||[]).map(k=>`<a href="${F[k].h}" target="_blank" rel="noopener">${F[k].e==='pdf'?'ملف PDF':'ملف Word'}</a>`).join('')}</div></div></article>`).join('')};
+ <div class="act"><button class="open" data-id="${l.id}">تصفّح الشرح</button>${(l.f||[]).map(k=>`<a href="${F[k].h}" target="_blank" rel="noopener">${F[k].l||(F[k].e==='pdf'?'ملف PDF':'ملف Word')}</a>`).join('')}</div></div></article>`).join('')};
 chips();cards();
 $('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cur=b.dataset.k;chips();cards()});
 $('grid').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!b)return;const l=L.find(x=>x.id===b.dataset.id);openV(l.t,l.c.map((c,i)=>({s:`img/${l.id}/${pad(i+1)}.jpg`,t:`img/${l.id}/${pad(i+1)}-t.jpg`,c})),null)});
